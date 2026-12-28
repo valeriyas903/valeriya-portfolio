@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полный макет проекта Refit Academy">
+  <title>Refit Academy: полный макет</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 320px; background: #000000; }
+    body { min-height: 100vh; }
+    main { width: 100%; }
+    img { display: block; width: 100%; height: auto; margin: 0 auto; }
+    img.is-mobile { max-width: 585px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img id="full-image" src="./assets/refit/home-full.webp" alt="Главная страница Refit Academy целиком">
+  </main>
+  <script>
+    const images = {
+      'home-full': {
+        src: './assets/refit/home-full.webp',
+        alt: 'Главная страница Refit Academy целиком',
+        title: 'Главная страница'
+      },
+      'courses-full': {
+        src: './assets/refit/courses-full.webp',
+        alt: 'Каталог курсов Refit Academy целиком',
+        title: 'Каталог курсов'
+      },
+      'contacts-full': {
+        src: './assets/refit/contacts-full.webp',
+        alt: 'Страница контактов Refit Academy целиком',
+        title: 'Контакты'
+      },
+      'course-full': {
+        src: './assets/refit/course-full.webp',
+        alt: 'Страница курса Refit Academy целиком',
+        title: 'Страница программы'
+      },
+      'mobile-full': {
+        src: './assets/refit/mobile-full.webp',
+        alt: 'Мобильная главная Refit Academy целиком',
+        title: 'Мобильная главная'
+      }
+    };
+
+    const key = new URLSearchParams(window.location.search).get('image') || 'home-full';
+    const item = images[key] || images['home-full'];
+    const image = document.getElementById('full-image');
+    image.src = item.src;
+    image.alt = item.alt;
+    image.classList.toggle('is-mobile', key === 'mobile-full');
+    document.title = `${item.title}: Refit Academy`;
+  </script>
+</body>
+</html>
