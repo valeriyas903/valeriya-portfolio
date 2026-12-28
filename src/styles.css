@@ -9703,6 +9703,12 @@
     background: var(--color-surface);
   }
 
+  .hero__word {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
   .site-header {
     --page-left: 20px;
     --page-right: 20px;
