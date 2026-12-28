@@ -9733,18 +9733,18 @@
 
   @media (max-width: 768px) {
     .hero__bottom {
-      mix-blend-mode: normal;
+      mix-blend-mode: difference;
     }
 
     .hero__behance,
     .hero__behance.fluid-contact {
-      color: #000000;
+      color: #FFFFFF;
       mix-blend-mode: normal;
     }
 
     .hero__behance-icon,
     .hero__behance.fluid-contact .hero__behance-icon {
-      filter: none;
+      filter: invert(1);
     }
 
     .hero__bottom .language,
@@ -9760,7 +9760,7 @@
     .hero__bottom .language__button,
     .hero__bottom .language__button[aria-pressed="true"],
     .hero__bottom .language.fluid-contact .language__button[aria-pressed="true"] {
-      color: #000000;
+      color: #FFFFFF;
     }
 
     .hero__bottom .language__button[aria-pressed="false"] {
@@ -9769,12 +9769,12 @@
 
     .hero__bottom .language__track,
     .hero__bottom .language.fluid-contact .language__track {
-      background: #000000;
+      background: #FFFFFF;
     }
 
     .hero__bottom .language__knob,
     .hero__bottom .language.fluid-contact .language__knob {
-      background: #FFFFFF;
+      background: #000000;
     }
   }
 
