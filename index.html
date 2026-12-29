@@ -64,9 +64,9 @@
       <canvas class="hero__fluid-canvas" id="hero-fluid-canvas"></canvas>
     </div>
     <div class="hero-stage">
-    <video class="hero__video" id="hero-fluid-video" muted loop playsinline preload="none" poster="./assets/video/privet-poster.webp" aria-hidden="true">
-      <source src="./assets/video/privet.webm" type="video/webm">
+    <video class="hero__video" id="hero-fluid-video" muted autoplay loop playsinline preload="auto" poster="./assets/video/privet-poster.webp" aria-hidden="true">
       <source src="./assets/video/privet.mp4" type="video/mp4">
+      <source src="./assets/video/privet.webm" type="video/webm">
     </video>
     <img class="hero__word" src="./assets/icons/hero-word.svg" alt="" width="1150" height="260" aria-hidden="true">
     <img class="hero__static" src="./assets/video/privet-poster.webp" alt="" width="1280" height="720" fetchpriority="high" aria-hidden="true">
@@ -459,9 +459,9 @@
 
       <div class="about__media">
         <img class="about__poster" src="./assets/video/about-poster.webp" width="960" height="960" alt="Валерия Суховецкая в ярком иллюстрированном портрете" loading="lazy">
-        <video class="about__video" muted loop playsinline preload="none" aria-label="Видео-портрет Валерии Суховецкой">
-          <source data-src="./assets/video/about.webm" type="video/webm">
-          <source data-src="./assets/video/about.mp4" type="video/mp4">
+        <video class="about__video" muted autoplay loop playsinline preload="auto" aria-label="Видео-портрет Валерии Суховецкой">
+          <source src="./assets/video/about.mp4" type="video/mp4">
+          <source src="./assets/video/about.webm" type="video/webm">
         </video>
       </div>
 
@@ -501,7 +501,7 @@
     <div class="contact__content">
       <h2 class="contact__title" id="contact-title" data-i18n="contactTitle">Нужен новый сайт?</h2>
       <p class="contact__body" data-i18n="contactBody">Расскажите о задаче в Telegram. Обсудим цели, объём работ и следующий шаг.</p>
-      <a class="contact__button" href="https://t.me/mona_komsomolskaya" target="_blank" rel="noopener noreferrer"><span data-i18n="contactButton">Написать в Telegram</span><svg class="contact__button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="contact__button" href="https://t.me/mona_komsomolskaya" target="_blank" rel="noopener noreferrer"><span data-i18n="contactButton">Написать в Telegram</span></a>
     </div>
   </section>
 

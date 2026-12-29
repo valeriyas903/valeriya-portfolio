@@ -5,7 +5,6 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (aboutSection && aboutVideo && aboutPoster) {
   let loaded = false;
-  let visible = false;
 
   function loadSources() {
     if (loaded) return;
@@ -23,7 +22,7 @@ if (aboutSection && aboutVideo && aboutPoster) {
   }
 
   function syncPlayback() {
-    const allowed = visible && !reducedMotion.matches && !navigator.connection?.saveData;
+    const allowed = !reducedMotion.matches && !navigator.connection?.saveData;
     if (!allowed) {
       aboutVideo.pause();
       showPoster();
@@ -34,18 +33,13 @@ if (aboutSection && aboutVideo && aboutPoster) {
     aboutVideo.play().catch(showPoster);
   }
 
+  aboutVideo.addEventListener('canplay', syncPlayback);
   aboutVideo.addEventListener('playing', () => {
     aboutPoster.classList.add('is-hidden');
     aboutVideo.classList.add('is-playing');
   });
   aboutVideo.addEventListener('error', showPoster);
-
-  const observer = new IntersectionObserver((entries) => {
-    visible = entries.some((entry) => entry.isIntersecting);
-    syncPlayback();
-  }, { rootMargin: '200px 0px', threshold: 0.15 });
-
-  observer.observe(aboutSection);
   reducedMotion.addEventListener('change', syncPlayback);
   navigator.connection?.addEventListener('change', syncPlayback);
+  syncPlayback();
 }

@@ -10,4 +10,4 @@
 - `assets/video/about.mp4`, `assets/video/about.webm`, `assets/video/about-poster.webp` — предоставленный владельцем видеопортрет; оптимизированные версии 960 × 960 без звука и постер первого кадра.
 - `assets/icons/about-tools.svg` — набор из шести иконок инструментов из слоя Figma `4278:6143` (`Group 1948756197`), экспортирован без изменений.
 - `assets/fonts/archivo-black.ttf` — Archivo Black Regular из официального репозитория Google Fonts, применён для английского заголовка PRICING. Лицензия SIL Open Font License 1.1: `assets/fonts/ArchivoBlack-OFL.txt`.
-- `assets/refit/*` — предоставленные владельцем макеты и анимации проекта Refit Academy, оптимизированные в WebP для страницы кейса. Исходные материалы не изменены.
+- `assets/refit/*` — предоставленные владельцем макеты и анимации проекта Refit Academy, оптимизированные в WebP и MP4 (H.264, faststart) для страницы кейса. Исходные материалы не изменены.

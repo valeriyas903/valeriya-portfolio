@@ -114,4 +114,5 @@ if (finePointer.matches && motionAllowed.matches) {
   initCursorFollow(document.querySelector('.intro'), document.querySelector('.intro__cursor'));
   initCursorFollow(document.querySelector('.services'), document.querySelector('.services__cursor'), true);
   initCursorFollow(document.querySelector('.process'), document.querySelector('.process__cta'), true, true, document.querySelector('.process__main'));
+  initCursorFollow(document.querySelector('.contact'), document.querySelector('.contact__button'), true, true, document.querySelector('.contact__content'));
 }

@@ -350,7 +350,9 @@ button:focus-visible {
   display: block;
 }
 
-.media img {
+.media img,
+.media__video {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: 5px;
@@ -495,7 +497,7 @@ button:focus-visible {
   border-radius: 50%;
   background: var(--pink);
   color: var(--white);
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 22px;
   text-align: center;
@@ -594,8 +596,8 @@ button:focus-visible {
     flex-basis: 150px;
     width: 150px;
     height: 150px;
-    font-size: 16px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 22px;
   }
 }
 
@@ -657,8 +659,8 @@ button:focus-visible {
     flex-basis: 150px;
     width: 150px;
     height: 150px;
-    font-size: 16px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 22px;
   }
 }
 
@@ -667,8 +669,6 @@ button:focus-visible {
     flex-basis: 104px;
     width: 104px;
     height: 104px;
-    font-size: 12px;
-    line-height: 16px;
   }
 }
 
