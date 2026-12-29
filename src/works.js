@@ -4,6 +4,7 @@ const works = document.querySelector('.works');
 const desktopPreview = matchMedia('(min-width: 1200px)');
 const caseLinks = {
   '01.png': './refit.html',
+  '02.png': './maison.html',
 };
 
 function syncPreviewAction(row) {

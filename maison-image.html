@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полный макет проекта Maison de Corsage">
+  <title>Maison de Corsage: полный макет</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 320px; background: #000000; }
+    body { min-height: 100vh; }
+    main { width: 100%; }
+    img { display: block; width: 100%; height: auto; margin: 0 auto; }
+    img.is-mobile { max-width: 720px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img id="full-image" src="./assets/maison/home-full.webp" alt="Главная страница Maison de Corsage целиком">
+  </main>
+  <script>
+    const images = {
+      'home-full': {
+        src: './assets/maison/home-full.webp',
+        alt: 'Главная страница Maison de Corsage целиком',
+        title: 'Главная страница'
+      },
+      'brand-full': {
+        src: './assets/maison/brand-full.webp',
+        alt: 'Страница бренда Maison de Corsage целиком',
+        title: 'Страница бренда'
+      },
+      'catalog-full': {
+        src: './assets/maison/catalog-full.webp',
+        alt: 'Каталог Maison de Corsage целиком',
+        title: 'Каталог и фильтры'
+      },
+      'checkout-full': {
+        src: './assets/maison/checkout-full.webp',
+        alt: 'Оформление заказа Maison de Corsage целиком',
+        title: 'Оформление заказа'
+      },
+      'product-full': {
+        src: './assets/maison/product-full.webp',
+        alt: 'Карточка товара Maison de Corsage целиком',
+        title: 'Карточка товара'
+      },
+      'mobile-product': {
+        src: './assets/maison/mobile-product.webp',
+        alt: 'Мобильная карточка товара Maison de Corsage целиком',
+        title: 'Мобильная карточка'
+      }
+    };
+
+    const key = new URLSearchParams(window.location.search).get('image') || 'home-full';
+    const item = images[key] || images['home-full'];
+    const image = document.getElementById('full-image');
+    image.src = item.src;
+    image.alt = item.alt;
+    image.classList.toggle('is-mobile', key === 'mobile-product');
+    document.title = `${item.title}: Maison de Corsage`;
+  </script>
+</body>
+</html>
