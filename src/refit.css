@@ -486,18 +486,18 @@ button:focus-visible {
 
 .project-cta__button {
   display: flex;
-  flex: 0 0 170px;
+  flex: 0 0 200px;
   align-self: center;
   align-items: center;
   justify-content: center;
-  width: 170px;
-  height: 170px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   background: var(--pink);
   color: var(--white);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 22px;
   text-align: center;
   transition: transform 180ms ease-out;
 }
@@ -589,6 +589,16 @@ button:focus-visible {
   }
 }
 
+@media (max-width: 1919px) {
+  .project-cta__button {
+    flex-basis: 150px;
+    width: 150px;
+    height: 150px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
 @media (max-width: 768px) {
   .project-header {
     min-height: 66px;
@@ -644,10 +654,21 @@ button:focus-visible {
   }
 
   .project-cta__button {
-    flex-basis: 140px;
-    width: 140px;
-    height: 140px;
-    font-size: 14px;
+    flex-basis: 150px;
+    width: 150px;
+    height: 150px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .project-cta__button {
+    flex-basis: 104px;
+    width: 104px;
+    height: 104px;
+    font-size: 12px;
+    line-height: 16px;
   }
 }
 
@@ -783,6 +804,7 @@ button:focus-visible {
     width: 104px;
     height: 104px;
     font-size: 12px;
+    line-height: 16px;
   }
 
   .project-footer {

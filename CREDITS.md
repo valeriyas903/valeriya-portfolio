@@ -8,6 +8,6 @@
 - `assets/video/privet.webm`, `assets/video/privet.mp4`, `assets/video/privet-poster.webp` — предоставленный владельцем ролик «Мой фильм 4» и статичный кадр из него. Видео используется как верхний reveal-слой поверх вектора; при reduced motion не загружается.
 - `src/fluid-reveal.js` — адаптация WebGL-Fluid-Simulation от Pavel Dobryakov, MIT. Полный текст лицензии: `FLUID-LICENSE.txt`.
 - `assets/video/about.mp4`, `assets/video/about.webm`, `assets/video/about-poster.webp` — предоставленный владельцем видеопортрет; оптимизированные версии 960 × 960 без звука и постер первого кадра.
-- `assets/icons/about-tools.svg` — исходный набор из шести иконок инструментов из слоя Figma `4279:6619` (`Group 1948756197`), экспортирован без изменений.
+- `assets/icons/about-tools.svg` — набор из шести иконок инструментов из слоя Figma `4278:6143` (`Group 1948756197`), экспортирован без изменений.
 - `assets/fonts/archivo-black.ttf` — Archivo Black Regular из официального репозитория Google Fonts, применён для английского заголовка PRICING. Лицензия SIL Open Font License 1.1: `assets/fonts/ArchivoBlack-OFL.txt`.
 - `assets/refit/*` — предоставленные владельцем макеты и анимации проекта Refit Academy, оптимизированные в WebP для страницы кейса. Исходные материалы не изменены.

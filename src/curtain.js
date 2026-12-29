@@ -24,29 +24,25 @@ if (intro && shell) {
     }
   }
 
-  function animateScroll(target, duration = 1400) {
+  function animateScroll(target) {
     if (animating) return;
     animating = true;
-    const start = window.scrollY;
     const startTime = performance.now();
     document.documentElement.classList.add('curtain-animating');
+    window.scrollTo({ top: target, behavior: 'smooth' });
 
-    function frame() {
-      const progress = Math.min((performance.now() - startTime) / duration, 1);
-      const eased = progress < 0.5
-        ? 4 * progress * progress * progress
-        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-      window.scrollTo({ top: start + (target - start) * eased, behavior: 'instant' });
-      if (progress < 1) {
-        requestAnimationFrame(frame);
-      } else {
+    function finish() {
+      const complete = Math.abs(window.scrollY - target) <= 2 || performance.now() - startTime > 650;
+      if (complete) {
         animating = false;
         document.documentElement.classList.remove('curtain-animating');
         syncHeader();
+        return;
       }
+      requestAnimationFrame(finish);
     }
 
-    requestAnimationFrame(frame);
+    requestAnimationFrame(finish);
   }
 
   function introTop() {
@@ -87,6 +83,13 @@ if (intro && shell) {
       }
       touchStartY = currentY;
     }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+      touchStartY = null;
+    }, { passive: true });
+    window.addEventListener('touchcancel', () => {
+      touchStartY = null;
+    }, { passive: true });
   }
 
   window.addEventListener('scroll', syncHeader, { passive: true });

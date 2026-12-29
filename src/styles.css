@@ -9889,4 +9889,177 @@
       backdrop-filter: none;
     }
   }
+
+  .language__track {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .language__track:focus-visible {
+    outline: 2px solid #FD64C5;
+    outline-offset: 2px;
+  }
+
+  .work-row {
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    height: auto;
+    min-height: 120px;
+  }
+
+  .work-row::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    z-index: 0;
+    width: 100vw;
+    background: #FD64C5;
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+  }
+
+  .work-row > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-row:hover::before,
+  .work-row.is-hovered::before,
+  .work-row:focus-within::before {
+    opacity: 1;
+  }
+
+  .work-row:hover > *,
+  .work-row.is-hovered > *,
+  .work-row:focus-within > *,
+  .work-row:hover .work-row__name-link,
+  .work-row.is-hovered .work-row__name-link,
+  .work-row:focus-within .work-row__name-link {
+    color: #000000;
+  }
+
+  .service {
+    align-items: center;
+  }
+
+  .service__heading,
+  .service__description,
+  .service__toggle {
+    align-self: center;
+  }
+
+  .price-card__title {
+    min-height: 64px;
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .price-card__price {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  .price-card__features {
+    min-height: 96px;
+  }
+
+  .price-card__button {
+    margin-top: auto;
+  }
+
+  .contact__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #FD64C5;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 22px;
+    text-align: center;
+    white-space: normal;
+    transition: transform 180ms ease-out, background-color 160ms ease-out;
+  }
+
+  .contact__button span {
+    max-width: 110px;
+  }
+
+  .contact__button:hover,
+  .contact__button:focus-visible,
+  .contact__button:active {
+    background: #FD64C5;
+    color: #FFFFFF;
+    transform: scale(1.06);
+  }
+
+  .contact__button:active {
+    transform: scale(1.02);
+  }
+
+  .contact__button:focus-visible {
+    outline-color: #FD64C5;
+  }
+
+  @media (max-width: 1919px) {
+    .contact__button {
+      width: 150px;
+      height: 150px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .contact__button {
+      width: 104px;
+      height: 104px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .contact__button span {
+      max-width: 80px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .work-row {
+      min-height: 96px;
+    }
+
+    .price-card__title {
+      min-height: 56px;
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    .price-card__features {
+      min-height: 72px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-row::before,
+    .contact__button {
+      transition: none;
+    }
+
+    .contact__button:hover,
+    .contact__button:focus-visible,
+    .contact__button:active {
+      transform: none;
+    }
+  }
 }

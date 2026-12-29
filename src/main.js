@@ -353,6 +353,13 @@ languageButtons.forEach((button) => {
   });
 });
 
+document.querySelectorAll('[data-language-toggle]').forEach((track) => {
+  track.addEventListener('click', () => {
+    setLanguage(document.documentElement.lang === 'en' ? 'ru' : 'en');
+    prepareIntroLetters();
+  });
+});
+
 setLanguage(new URLSearchParams(window.location.search).get('lang'));
 prepareIntroLetters();
 
