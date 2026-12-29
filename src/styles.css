@@ -5863,6 +5863,7 @@
 
   .about__poster.is-hidden {
     opacity: 0;
+    transition: none;
   }
 
   .about__video {
@@ -5873,6 +5874,7 @@
   .about__video.is-playing {
     z-index: 2;
     opacity: 1;
+    transition: none;
   }
 
   .about__content {

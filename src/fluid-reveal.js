@@ -854,9 +854,16 @@ const heroObserver = new ResizeObserver(() => {
   });
 });
 heroObserver.observe(hero);
+let hasInitialSplat = false;
 function startVideo () {
   if (!video.paused) return;
-  video.play().then(() => shell.classList.add('hero-shell--video')).catch(() => {
+  video.play().then(() => {
+    shell.classList.add('hero-shell--video');
+    if (!hasInitialSplat) {
+      hasInitialSplat = true;
+      splat(0.5, 0.5, 450, -250);
+    }
+  }).catch(() => {
     // Autoplay can be deferred until the first user interaction.
   });
 }
