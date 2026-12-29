@@ -215,6 +215,7 @@ button:focus-visible {
 .project-hero h1 {
   margin-top: 36px;
   color: var(--white);
+  text-align: center;
   font-family: "Rubik Mono One", monospace;
   font-size: clamp(96px, 21.7vw, 330px);
   font-weight: 400;
@@ -453,23 +454,40 @@ button:focus-visible {
 }
 
 .project-cta {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   min-height: 440px;
   padding: 80px var(--page-padding);
   border-top: 1px solid var(--line);
   gap: 40px;
 }
 
+.project-cta__top {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.project-cta__top .case-label {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
 .project-cta h2 {
   max-width: 780px;
-  margin-top: 24px;
+  margin: 0;
+  text-align: center;
 }
 
 .project-cta__button {
   display: flex;
   flex: 0 0 170px;
+  align-self: center;
   align-items: center;
   justify-content: center;
   width: 170px;
@@ -508,12 +526,13 @@ button:focus-visible {
   justify-content: center;
   min-height: 44px;
   font-size: 14px;
-  transition: color 160ms ease-out;
+  transition: scale 160ms ease-out;
 }
 
 .project-footer__nav a:hover,
 .project-footer__nav a:focus-visible {
-  color: var(--pink);
+  color: inherit;
+  scale: 1.08;
 }
 
 .project-footer__nav img {
@@ -743,10 +762,20 @@ button:focus-visible {
   }
 
   .project-cta {
-    align-items: flex-start;
+    align-items: stretch;
     min-height: 0;
     padding-top: 64px;
     padding-bottom: 64px;
+  }
+
+  .project-cta__top .case-label {
+    font-size: 10px;
+  }
+
+  .project-cta h2 {
+    max-width: 170px;
+    font-size: 18px;
+    line-height: 24px;
   }
 
   .project-cta__button {
@@ -777,6 +806,14 @@ button:focus-visible {
   .project-cta {
     flex-direction: column;
   }
+
+  .project-cta__top .case-label {
+    font-size: 9px;
+  }
+
+  .project-cta h2 {
+    max-width: 120px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -788,5 +825,10 @@ button:focus-visible {
   *::before,
   *::after {
     transition: none !important;
+  }
+
+  .project-footer__nav a:hover,
+  .project-footer__nav a:focus-visible {
+    scale: 1;
   }
 }
