@@ -890,3 +890,8 @@ button:focus-visible {
     height: 150px;
   }
 }
+
+
+.project-hero h1.project-title--long {
+  font-size: clamp(56px, 14.5vw, 240px);
+}

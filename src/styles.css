@@ -10348,6 +10348,7 @@
   @media (max-width: 1199px) {
     .intro {
       flex-direction: column;
+      justify-content: center;
     }
 
     .intro__cursor,
@@ -10356,7 +10357,7 @@
     }
 
     .intro__cursor {
-      margin-bottom: auto;
+      margin-bottom: 0;
     }
 
     .process__list {
@@ -10427,7 +10428,7 @@
 
   @media (min-width: 769px) and (max-width: 1199px) {
     .intro__content {
-      margin-top: auto;
+      margin-top: 0;
       margin-bottom: 0;
       padding-bottom: 0;
     }
@@ -10513,11 +10514,19 @@
       transform: translate(-50%, -50%);
     }
 
+    .hero-shell--fluid-fallback .hero__static {
+      display: none;
+    }
+
+    .hero-shell--fluid-fallback .hero__word {
+      display: block;
+    }
+
     .intro__content {
       position: relative;
       inset: auto;
       width: 100%;
-      margin-top: auto;
+      margin-top: 0;
       margin-bottom: 0;
       padding: 60px 20px 0;
       transform: none;

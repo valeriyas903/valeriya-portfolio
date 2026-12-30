@@ -78,6 +78,16 @@ function getWebGLContext (canvas) {
         formatR = getSupportedFormat(gl, gl.RGBA, gl.RGBA, halfFloatTexType);
     }
 
+    // Some mobile browsers cannot render to floating-point textures.
+    // Keep the fluid simulation available with an unsigned-byte fallback.
+    if (!formatRGBA || !formatRG || !formatR) {
+        formatRGBA = { internalFormat: gl.RGBA, format: gl.RGBA };
+        formatRG = { internalFormat: gl.RGBA, format: gl.RGBA };
+        formatR = { internalFormat: gl.RGBA, format: gl.RGBA };
+        halfFloatTexType = gl.UNSIGNED_BYTE;
+        supportLinearFiltering = true;
+    }
+
 
     return {
         gl,

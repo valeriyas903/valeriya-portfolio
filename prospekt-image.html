@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полный макет проекта Проспект-В">
+  <title>Проспект-В: полный макет</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 320px; background: #000000; }
+    body { min-height: 100vh; }
+    main { width: 100%; }
+    img { display: block; width: 100%; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main><img id="full-image" src="./assets/prospekt/home-full.webp" alt="Главная страница Проспект-В целиком"></main>
+  <script>
+    const images = {
+      'cover': { src: './assets/prospekt/cover.webp', alt: 'Плакат Проспект-В целиком', title: 'Плакат' },
+      'home-full': { src: './assets/prospekt/home-full.webp', alt: 'Главная страница Проспект-В целиком', title: 'Главная страница' },
+      'projects-full': { src: './assets/prospekt/projects-full.webp', alt: 'Проекты Проспект-В целиком', title: 'Проекты бюро' },
+      'contacts-full': { src: './assets/prospekt/contacts-full.webp', alt: 'Контакты Проспект-В целиком', title: 'Контакты' },
+      'vacancies-full': { src: './assets/prospekt/vacancies-full.webp', alt: 'Вакансии Проспект-В целиком', title: 'Вакансии' }
+    };
+    const key = new URLSearchParams(window.location.search).get('image') || 'home-full';
+    const item = images[key] || images['home-full'];
+    const image = document.getElementById('full-image');
+    image.src = item.src;
+    image.alt = item.alt;
+    document.title = `${item.title}: Проспект-В`;
+  </script>
+</body>
+</html>
