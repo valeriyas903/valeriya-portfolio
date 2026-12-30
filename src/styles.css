@@ -10514,11 +10514,17 @@
       transform: translate(-50%, -50%);
     }
 
-    .hero-shell--fluid-fallback .hero__static {
+    .hero__word {
+      top: 45%;
+    }
+
+    .hero-shell--fluid-fallback .hero__static,
+    .hero-shell--reduced .hero__static {
       display: none;
     }
 
-    .hero-shell--fluid-fallback .hero__word {
+    .hero-shell--fluid-fallback .hero__word,
+    .hero-shell--reduced .hero__word {
       display: block;
     }
 

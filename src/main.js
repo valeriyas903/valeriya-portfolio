@@ -399,6 +399,7 @@ updateBrandIcon();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (reducedMotion.matches) {
+  document.querySelector('#hero-fluid-video')?.pause();
   hero.classList.add('hero--reduced-motion');
   heroShell.classList.add('hero-shell--reduced');
 } else {

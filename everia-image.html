@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полный макет проекта EVÉRIA">
+  <title>EVÉRIA: полный макет</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 320px; background: #000000; }
+    body { min-height: 100vh; }
+    main { width: 100%; }
+    img { display: block; width: 100%; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main><img id="full-image" src="./assets/everia/home-full.webp" alt="Главная страница EVÉRIA целиком"></main>
+  <script>
+    const images = {
+      'cover': { src: './assets/everia/cover.webp', alt: 'Плакат EVÉRIA целиком', title: 'Плакат' },
+      'home-full': { src: './assets/everia/home-full.webp', alt: 'Главная страница EVÉRIA целиком', title: 'Главная страница' },
+      'product-water': { src: './assets/everia/product-water.webp', alt: 'Флаконы EVÉRIA в воде', title: 'Продуктовая серия' },
+      'product-collection': { src: './assets/everia/product-collection.webp', alt: 'Коллекция EVÉRIA', title: 'Коллекция' },
+      'product-detail': { src: './assets/everia/product-detail.webp', alt: 'Детали упаковки EVÉRIA', title: 'Детали' },
+      'packaging': { src: './assets/everia/packaging.webp', alt: 'Упаковка EVÉRIA', title: 'Упаковка' },
+      'social': { src: './assets/everia/social.webp', alt: 'Публикации EVÉRIA', title: 'Соцсети' },
+      'responsive': { src: './assets/everia/responsive.webp', alt: 'Адаптивные экраны EVÉRIA', title: 'Адаптивы' },
+      'mobile-presentation': { src: './assets/everia/mobile-presentation.webp', alt: 'Мобильные экраны EVÉRIA', title: 'Мобильные экраны' }
+    };
+    const key = new URLSearchParams(window.location.search).get('image') || 'home-full';
+    const item = images[key] || images['home-full'];
+    const image = document.getElementById('full-image');
+    image.src = item.src;
+    image.alt = item.alt;
+    document.title = `${item.title}: EVÉRIA`;
+  </script>
+</body>
+</html>

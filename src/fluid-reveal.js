@@ -31,6 +31,7 @@ const config = {
 let previous = null;
 let lastTouch = new Map();
 let animationFrame = 0;
+let lastAutoSplat = 0;
 let contactRects = [];
 const videoFrame = {
   offsetX: -35.32,
@@ -265,6 +266,9 @@ const displayShader = compileShader(gl.FRAGMENT_SHADER, `
     float insideFrame = insideUv.x * insideUv.y;
     vec3 videoColor = mix(vec3(0.0), video.rgb, insideFrame);
     float alpha = mask;
+    if (canvasSize.x < 768.0) {
+      alpha *= max(max(video.r, video.g), video.b);
+    }
     gl_FragColor = vec4(videoColor * alpha, alpha);
   }
 `);
@@ -794,6 +798,14 @@ function update (now) {
   }
   const dt = Math.min((now - lastUpdateTime) / 1000, 0.016666);
   lastUpdateTime = now;
+  const mobileFluid = matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+  if (mobileFluid && now - lastAutoSplat > 1800) {
+    const phase = now / 1800;
+    const x = 0.5 + Math.sin(phase * 0.73) * 0.31;
+    const y = 0.5 + Math.cos(phase * 0.91) * 0.22;
+    splat(x, y, Math.sin(phase) * 360, Math.cos(phase) * 280);
+    lastAutoSplat = now;
+  }
   if (resizeCanvas()) initFramebuffers();
   uploadVideo();
   step(dt);
