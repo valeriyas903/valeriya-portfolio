@@ -22,14 +22,6 @@
   src: url("../assets/fonts/lato-bold.ttf") format("truetype");
 }
 
-@font-face {
-  font-family: "Lato";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/lato-medium.ttf") format("truetype");
-}
-
 @layer tokens, base, components, responsive;
 
 @layer tokens {
@@ -10050,93 +10042,6 @@
     .contact__button:focus-visible,
     .contact__button:active {
       transform: none;
-    }
-  }
-}
-
-
-/* Pricing cards: typography and geometry measured in Figma at node 4203:1461. */
-@layer responsive {
-  .price-card {
-    height: auto;
-    min-height: 374px;
-    padding: 39px 28px 38px;
-  }
-
-  .price-card__title {
-    min-height: 0;
-    font-size: 28px;
-    font-weight: 500;
-    line-height: 31px;
-  }
-
-  .price-card__price {
-    margin-top: 10px;
-    margin-bottom: 40px;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 41px;
-    white-space: nowrap;
-  }
-
-  .price-card__features {
-    display: grid;
-    gap: 15px;
-    min-height: 0;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 10px;
-  }
-
-  .price-card__button {
-    gap: 7px;
-    width: 293px;
-    max-width: 100%;
-    min-height: 48px;
-    margin-top: 40px;
-    padding: 0;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 22px;
-  }
-
-  @media (min-width: 1200px) and (max-width: 1919px) {
-    .price-card__title {
-      min-height: 62px;
-    }
-  }
-
-  @media (max-width: 1199px) {
-    .price-card {
-      padding: 32px 24px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .price-card {
-      min-height: 330px;
-      padding: 24px 20px;
-    }
-
-    .price-card__title {
-      font-size: 24px;
-      line-height: 28px;
-    }
-
-    .price-card__price {
-      font-size: 24px;
-      line-height: 34px;
-    }
-
-    .price-card__features {
-      gap: 12px;
-      font-size: 14px;
-      line-height: 16px;
-    }
-
-    .price-card__button {
-      font-size: 16px;
-      line-height: 22px;
     }
   }
 }
