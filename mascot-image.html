@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полный макет проекта Sakhalin Museum">
+  <title>Sakhalin Museum: полный макет</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 320px; background: #000000; }
+    body { min-height: 100vh; }
+    main { width: 100%; }
+    img { display: block; width: 100%; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main><img id="full-image" src="./assets/mascot/poster.webp" alt="Плакат Сахалинского музея целиком"></main>
+  <script>
+    const images = {
+      'poster': { src: './assets/mascot/poster.webp', alt: 'Плакат Сахалинского музея целиком', title: 'Плакат' },
+      'cover': { src: './assets/mascot/cover.webp', alt: 'Серия плакатов Сахалинского музея', title: 'Серия плакатов' },
+      'characters': { src: './assets/mascot/characters.webp', alt: 'Маскоты Сахалинского музея', title: 'Персонажи' },
+      'badges': { src: './assets/mascot/badges.webp', alt: 'Значки Сахалинского музея', title: 'Значки' },
+      'tote': { src: './assets/mascot/tote.webp', alt: 'Сумки Сахалинского музея', title: 'Сумки' },
+      'packaging': { src: './assets/mascot/packaging.webp', alt: 'Упаковка Сахалинского музея', title: 'Упаковка' }
+    };
+    const key = new URLSearchParams(window.location.search).get('image') || 'poster';
+    const item = images[key] || images['poster'];
+    const image = document.getElementById('full-image');
+    image.src = item.src;
+    image.alt = item.alt;
+    document.title = `${item.title}: Sakhalin Museum`;
+  </script>
+</body>
+</html>
