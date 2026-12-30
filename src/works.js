@@ -5,6 +5,9 @@ const desktopPreview = matchMedia('(min-width: 1200px)');
 const caseLinks = {
   '01.png': './refit.html',
   '02.png': './maison.html',
+  '04.png': './everia.html',
+  '05.png': './mascot.html',
+  '06.png': './nintendo.html',
 };
 
 function syncPreviewAction(row) {

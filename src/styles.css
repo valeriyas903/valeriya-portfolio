@@ -10341,3 +10341,226 @@
     }
   }
 }
+
+
+/* Confirmed mobile/tablet controls, contact placement and fluid fallback fixes. */
+@layer responsive {
+  @media (max-width: 1199px) {
+    .intro {
+      flex-direction: column;
+    }
+
+    .intro__cursor,
+    .services__cursor {
+      margin: 20px auto 0;
+    }
+
+    .intro__cursor {
+      margin-bottom: auto;
+    }
+
+    .process__list {
+      margin-top: 30px;
+    }
+
+    .process__cta-area {
+      height: auto;
+      margin-top: 20px;
+    }
+
+    .process__cta {
+      margin-top: 0;
+    }
+
+    .contact__button {
+      margin-top: 20px;
+    }
+
+    .menu__panel {
+      padding-bottom: 48px;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1023px) {
+    .intro__cursor,
+    .services__cursor,
+    .process__cta,
+    .contact__button,
+    .menu__contact {
+      flex-basis: 120px;
+      width: 120px;
+      height: 120px;
+    }
+
+    .intro__cursor,
+    .services__cursor {
+      margin-top: 30px;
+    }
+
+    .process__cta-area,
+    .contact__button {
+      margin-top: 30px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .intro__cursor,
+    .services__cursor,
+    .process__cta,
+    .contact__button,
+    .menu__contact {
+      flex-basis: 150px;
+      width: 150px;
+      height: 150px;
+    }
+
+    .intro__cursor,
+    .services__cursor {
+      margin-top: 40px;
+    }
+
+    .process__cta-area,
+    .contact__button {
+      margin-top: 40px;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .intro__content {
+      margin-top: auto;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .intro__cursor,
+    .services__cursor,
+    .process__cta {
+      margin-right: auto;
+      margin-left: auto;
+      transform: none;
+    }
+
+    .process__cta-area {
+      width: 46%;
+      margin-right: 0;
+      margin-left: 54%;
+      padding-left: 0;
+      justify-content: center;
+    }
+
+    .contact__button {
+      position: absolute;
+      top: auto;
+      bottom: 60px;
+      left: 50%;
+      margin: 0;
+      transform: translateX(-50%) scale(var(--contact-button-scale));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .menu__trigger {
+      z-index: 1003;
+    }
+
+    .hero__bottom {
+      top: calc(var(--white-height, 700px) - var(--hero-controls-height, 40px) - 64px);
+      bottom: auto;
+      mix-blend-mode: difference;
+    }
+
+    .hero__bottom .hero__behance,
+    .hero__bottom .hero__behance.fluid-contact {
+      color: #FFFFFF;
+      -webkit-text-fill-color: #FFFFFF;
+      mix-blend-mode: normal;
+    }
+
+    .hero__bottom .hero__behance-icon,
+    .hero__bottom .hero__behance.fluid-contact .hero__behance-icon {
+      filter: invert(1);
+    }
+
+    .hero__bottom .language__button[aria-pressed="true"],
+    .hero__bottom .language.fluid-contact .language__button[aria-pressed="true"] {
+      color: #FFFFFF;
+    }
+
+    .hero__bottom .language__button[aria-pressed="false"],
+    .menu__panel .language__button[aria-pressed="false"] {
+      color: #777777;
+    }
+
+    .hero__bottom .language__track,
+    .hero__bottom .language.fluid-contact .language__track {
+      background: #FFFFFF;
+    }
+
+    .hero__bottom .language__knob,
+    .hero__bottom .language.fluid-contact .language__knob {
+      background: #000000;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-shell--fluid-fallback .hero__static,
+    .hero-shell--reduced .hero__static {
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      transform: translate(-50%, -50%);
+    }
+
+    .intro__content {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      margin-top: auto;
+      margin-bottom: 0;
+      padding: 60px 20px 0;
+      transform: none;
+    }
+
+    .intro__cursor {
+      position: relative;
+      inset: auto;
+      margin: 20px auto 0;
+    }
+
+    .contact__content {
+      position: absolute;
+      top: calc(50% - 110px);
+      right: 20px;
+      bottom: auto;
+      left: 20px;
+      margin: 0;
+      transform: translateY(-50%);
+    }
+
+    .contact__title,
+    .contact__body {
+      position: relative;
+      z-index: 3;
+    }
+
+    .contact__button {
+      position: absolute;
+      right: 20px;
+      bottom: 40px;
+      left: 20px;
+      margin: 0 auto;
+    }
+
+    .contact:active .contact__orb {
+      --contact-orb-scale: 1.12;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact:active .contact__orb {
+      --contact-orb-scale: 1;
+    }
+  }
+}

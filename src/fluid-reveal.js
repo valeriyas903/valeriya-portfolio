@@ -795,6 +795,8 @@ const contactTargets = [
   document.querySelector('.site-header'),
   document.querySelector('.brand .brand__icon'),
   document.querySelector('.hero__cta'),
+  document.querySelector('.hero__behance'),
+  document.querySelector('.hero__bottom .language'),
 ].filter(Boolean);
 const contactTimers = new Map();
 

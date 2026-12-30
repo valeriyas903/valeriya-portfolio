@@ -10,6 +10,7 @@ const shell = document.querySelector('.hero-shell');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (intro && shell) {
+  let touchStartX = null;
   let touchStartY = null;
   let animating = false;
   let wasCovered = false;
@@ -66,14 +67,19 @@ if (intro && shell) {
     }, { passive: false });
 
     window.addEventListener('touchstart', (event) => {
+      touchStartX = event.touches[0]?.clientX ?? null;
       touchStartY = event.touches[0]?.clientY ?? null;
     }, { passive: true });
 
     window.addEventListener('touchmove', (event) => {
+      const currentX = event.touches[0]?.clientX;
       const currentY = event.touches[0]?.clientY;
-      if (touchStartY === null || currentY === undefined || menuIsOpen() || animating) return;
-      const movingDown = currentY < touchStartY;
-      const movingUp = currentY > touchStartY;
+      if (touchStartX === null || touchStartY === null || currentX === undefined || currentY === undefined || menuIsOpen() || animating) return;
+      const deltaX = currentX - touchStartX;
+      const deltaY = currentY - touchStartY;
+      const isVerticalSwipe = Math.abs(deltaY) >= 60 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2;
+      const movingDown = isVerticalSwipe && deltaY < 0;
+      const movingUp = isVerticalSwipe && deltaY > 0;
       if (movingDown && window.scrollY < 24) {
         event.preventDefault();
         animateScroll(introTop());
@@ -81,13 +87,18 @@ if (intro && shell) {
         event.preventDefault();
         animateScroll(0);
       }
-      touchStartY = currentY;
+      if (isVerticalSwipe) {
+        touchStartX = currentX;
+        touchStartY = currentY;
+      }
     }, { passive: false });
 
     window.addEventListener('touchend', () => {
+      touchStartX = null;
       touchStartY = null;
     }, { passive: true });
     window.addEventListener('touchcancel', () => {
+      touchStartX = null;
       touchStartY = null;
     }, { passive: true });
   }
