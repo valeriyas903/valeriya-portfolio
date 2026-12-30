@@ -208,10 +208,13 @@
       </div>
       <h2 class="pricing__big" id="pricing-title" data-i18n="pricingBig">ЦЕНЫ</h2>
 
-      <div class="pricing__grid">
+      <div class="pricing__layout">
+        <div class="pricing__grid">
         <article class="price-card">
-          <h3 class="price-card__title" data-i18n="priceTitle1">Лендинг</h3>
-          <p class="price-card__price" data-i18n="priceValue1">от 80 тыс. ₽</p>
+          <div class="price-card__heading">
+            <h3 class="price-card__title" data-i18n="priceTitle1">Лендинг</h3>
+            <p class="price-card__price" data-i18n="priceValue1">от 80 тыс. ₽</p>
+          </div>
           <ul class="price-card__features">
             <li data-i18n="price1Feature1">Аналитика и референсы</li>
             <li><span class="price-card__desktop" data-i18n="price1Feature2">Структура страницы</span><span class="price-card__compact" data-i18n="price1Feature2Compact">Структура и концепция</span></li>
@@ -222,8 +225,10 @@
         </article>
 
         <article class="price-card">
-          <h3 class="price-card__title" data-i18n="priceTitle2">Корпоративный сайт</h3>
-          <p class="price-card__price" data-i18n="priceValue2">от 120 тыс. ₽</p>
+          <div class="price-card__heading">
+            <h3 class="price-card__title" data-i18n="priceTitle2">Корпоративный сайт</h3>
+            <p class="price-card__price" data-i18n="priceValue2">от 120 тыс. ₽</p>
+          </div>
           <ul class="price-card__features">
             <li><span class="price-card__desktop" data-i18n="price2Feature1">Аналитика и референсы</span><span class="price-card__compact" data-i18n="price2Feature1Compact">Аналитика и структура</span></li>
             <li><span class="price-card__desktop" data-i18n="price2Feature2">Структура разделов</span><span class="price-card__compact" data-i18n="price2Feature2Compact">Дизайн страниц</span></li>
@@ -234,8 +239,10 @@
         </article>
 
         <article class="price-card">
-          <h3 class="price-card__title" data-i18n="priceTitle3">Интернет-магазин</h3>
-          <p class="price-card__price" data-i18n="priceValue3">от 140 тыс. ₽</p>
+          <div class="price-card__heading">
+            <h3 class="price-card__title" data-i18n="priceTitle3">Интернет-магазин</h3>
+            <p class="price-card__price" data-i18n="priceValue3">от 140 тыс. ₽</p>
+          </div>
           <ul class="price-card__features">
             <li><span class="price-card__desktop" data-i18n="price3Feature1">Каталог и карточка</span><span class="price-card__compact" data-i18n="price3Feature1Compact">Каталог и карточки</span></li>
             <li data-i18n="price3Feature2">Корзина и заказ</li>
@@ -246,8 +253,10 @@
         </article>
 
         <article class="price-card">
-          <h3 class="price-card__title" data-i18n="priceTitle4">Редизайн</h3>
-          <p class="price-card__price" data-i18n="priceValue4">от 60 тыс. ₽</p>
+          <div class="price-card__heading">
+            <h3 class="price-card__title" data-i18n="priceTitle4">Редизайн</h3>
+            <p class="price-card__price" data-i18n="priceValue4">от 60 тыс. ₽</p>
+          </div>
           <ul class="price-card__features">
             <li><span class="price-card__desktop" data-i18n="price4Feature1">Анализ текущего сайта</span><span class="price-card__compact" data-i18n="price4Feature1Compact">Аудит текущего сайта</span></li>
             <li><span class="price-card__desktop" data-i18n="price4Feature2">Новая структура</span><span class="price-card__compact" data-i18n="price4Feature2Compact">Новая концепция</span></li>
@@ -256,9 +265,9 @@
           </ul>
           <button class="price-card__button" type="button" data-calculator-open aria-haspopup="dialog" aria-controls="calculator-dialog"><span data-i18n="priceButton">Рассчитать стоимость</span><svg class="price-card__button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </article>
+        </div>
+        <p class="pricing__disclaimer" data-i18n="pricingDisclaimer">Стоимость и состав работ уточняются после брифа</p>
       </div>
-
-      <p class="pricing__disclaimer" data-i18n="pricingDisclaimer">Стоимость и состав работ уточняются после брифа</p>
     </section>
     <section class="process section-target" id="process" aria-labelledby="process-title">
       <div class="process__intro">

@@ -10045,3 +10045,299 @@
     }
   }
 }
+
+
+/* Responsive pricing typography, compact content, mobile note and contact action. */
+@layer responsive {
+  .price-card__title {
+    min-height: 0;
+  }
+
+  .price-card__price {
+    margin-top: 10px;
+  }
+
+  .price-card__button {
+    margin-top: 30px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1919px) {
+    .price-card__title {
+      font-size: 28px;
+      line-height: 32px;
+    }
+
+    .price-card__price {
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    .price-card__features {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .price-card__button {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .price-card__title {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .price-card__price {
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    .price-card__features {
+      min-height: 80px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .price-card__button {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .price-card__title {
+      font-size: 20px;
+      line-height: 26px;
+    }
+
+    .price-card__price {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .price-card__features {
+      min-height: 80px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .price-card__button {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .price-card__title {
+      min-height: 0;
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .price-card__price {
+      font-size: 22px;
+      line-height: 28px;
+    }
+
+    .price-card__features {
+      min-height: 80px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .price-card__button {
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .pricing__disclaimer {
+      top: auto;
+      right: 20px;
+      bottom: 30px;
+      left: 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact__content {
+      right: 20px;
+      left: 20px;
+      width: auto;
+    }
+
+    .contact__button {
+      margin-right: auto;
+      margin-left: auto;
+    }
+  }
+}
+
+
+/* Distribute pricing content evenly while preserving the 10 px title-price gap. */
+@layer responsive {
+  .price-card {
+    justify-content: space-between;
+  }
+
+  .price-card__heading {
+    flex: none;
+  }
+
+  .price-card__price {
+    margin-top: 10px;
+    margin-bottom: 0;
+  }
+
+  .price-card__features {
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .price-card__button {
+    flex: none;
+    margin-top: 0;
+  }
+}
+
+
+/* Prevent pricing text overflow and keep a 20 px mobile note offset. */
+@layer responsive {
+  .price-card__heading,
+  .price-card__title,
+  .price-card__price,
+  .price-card__features,
+  .price-card__features li,
+  .price-card__button,
+  .price-card__button span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .price-card__title,
+  .price-card__price,
+  .price-card__button {
+    white-space: normal;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .price-card__title {
+      font-size: clamp(20px, 1.6667vw, 24px);
+      line-height: clamp(26px, 2vw, 30px);
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .price-card__title {
+      font-size: 28px;
+      line-height: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pricing {
+      min-height: 1667px;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .pricing {
+      min-height: 1687px;
+    }
+  }
+}
+
+
+/* Single-line card titles and actions, sized to stay inside each card. */
+@layer responsive {
+  .price-card__title,
+  .price-card__button,
+  .price-card__button span {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+  }
+
+  .price-card__button {
+    flex-wrap: nowrap;
+  }
+
+  .price-card__button-arrow {
+    flex: 0 0 20px;
+  }
+}
+
+
+/* Pricing note follows the grid with an exact responsive offset. */
+@layer responsive {
+  .pricing__layout {
+    position: absolute;
+    top: 267px;
+    right: 50px;
+    left: 50px;
+    z-index: 1;
+  }
+
+  .pricing__grid {
+    position: static;
+  }
+
+  .pricing__disclaimer {
+    position: static;
+    width: auto;
+    margin: 60px 0 0;
+    white-space: normal;
+    text-align: center;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1919px) {
+    .pricing__layout {
+      top: 241px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .pricing__layout {
+      top: 241px;
+      right: 32px;
+      left: 32px;
+    }
+
+    .pricing__disclaimer {
+      margin-top: 20px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pricing__layout {
+      right: 31px;
+      left: 27px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pricing__layout {
+      top: 235px;
+      right: 20px;
+      left: 20px;
+    }
+  }
+}
+
+
+@layer responsive {
+  @media (max-width: 413px) {
+    .pricing__disclaimer {
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 414px) and (max-width: 767px) {
+    .pricing__disclaimer {
+      text-align: center;
+    }
+  }
+}
