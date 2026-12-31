@@ -3288,6 +3288,15 @@
       padding-bottom: 70px;
     }
 
+    .services__intro {
+      position: static;
+      width: auto;
+    }
+
+    .services__main {
+      margin: 36px 0 0;
+    }
+
     .services__title {
       font-size: 34px;
       line-height: 40.109375px;
@@ -3361,11 +3370,12 @@
     }
 
     .services__intro {
-      left: 20px;
+      position: static;
+      width: auto;
     }
 
     .services__main {
-      margin-left: calc(51.25vw - 20px);
+      margin: 36px 0 0;
     }
 
     .services__list {
@@ -9639,9 +9649,9 @@
     }
 
     .services__cursor {
-      align-self: flex-start;
-      margin-right: 0;
-      margin-left: 0;
+      align-self: center;
+      margin-right: auto;
+      margin-left: auto;
     }
 
     .process__cta-area {
