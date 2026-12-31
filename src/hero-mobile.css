@@ -19,7 +19,7 @@
   }
 
   .hero-shell--mobile-native .hero__word {
-    visibility: hidden;
+    visibility: visible;
   }
 
   .hero-stage::before {
