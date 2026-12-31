@@ -16,7 +16,10 @@
 
   .hero__word {
     top: 46%;
-    visibility: visible;
+  }
+
+  .hero-shell--mobile-native .hero__word {
+    visibility: hidden;
   }
 
   .hero-stage::before {
