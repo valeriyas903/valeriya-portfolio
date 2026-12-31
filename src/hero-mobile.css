@@ -97,6 +97,7 @@
 
 @media (max-width: 768px) {
   .hero__bottom {
-    top: calc(var(--white-height, 700px) - var(--hero-controls-height, 40px) - 60px);
+    top: calc(var(--white-height, 700px) - 80px);
+    bottom: auto;
   }
 }
