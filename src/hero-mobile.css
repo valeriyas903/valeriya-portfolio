@@ -16,7 +16,7 @@
 
   .hero__word {
     top: 46%;
-    z-index: 3;
+    z-index: 1;
   }
 
   .hero-shell--mobile-native .hero__word {
@@ -45,16 +45,14 @@
     object-fit: fill;
     mix-blend-mode: multiply;
     pointer-events: none;
-    -webkit-mask-image: url("../assets/icons/hero-word.svg"), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.94) 34%, transparent 72%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.9) 32%, transparent 74%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.88) 30%, transparent 70%);
-    mask-image: url("../assets/icons/hero-word.svg"), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.94) 34%, transparent 72%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.9) 32%, transparent 74%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.88) 30%, transparent 70%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-    -webkit-mask-size: 100% 100%, 78% 78%, 72% 72%, 62% 62%;
-    mask-size: 100% 100%, 78% 78%, 72% 72%, 62% 62%;
+    -webkit-mask-image: radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.94) 34%, transparent 72%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.9) 32%, transparent 74%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.88) 30%, transparent 70%);
+    mask-image: radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.94) 34%, transparent 72%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.9) 32%, transparent 74%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.88) 30%, transparent 70%);
+    -webkit-mask-size: 78% 78%, 72% 72%, 62% 62%;
+    mask-size: 78% 78%, 72% 72%, 62% 62%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
-    -webkit-mask-position: 0% 0%, 12% 36%, 78% 42%, 48% 82%;
-    mask-position: 0% 0%, 12% 36%, 78% 42%, 48% 82%;
+    -webkit-mask-position: 12% 36%, 78% 42%, 48% 82%;
+    mask-position: 12% 36%, 78% 42%, 48% 82%;
     animation: hero-native-fluid 9s ease-in-out infinite alternate;
     transition: -webkit-mask-position 140ms ease-out, mask-position 140ms ease-out;
     touch-action: pan-y;
@@ -74,20 +72,20 @@
 
   @keyframes hero-native-fluid {
     0% {
-      -webkit-mask-position: 0% 0%, 12% 36%, 78% 42%, 48% 82%;
-      mask-position: 0% 0%, 12% 36%, 78% 42%, 48% 82%;
+      -webkit-mask-position: 12% 36%, 78% 42%, 48% 82%;
+      mask-position: 12% 36%, 78% 42%, 48% 82%;
     }
     33% {
-      -webkit-mask-position: 0% 0%, 68% 18%, 24% 56%, 72% 34%;
-      mask-position: 0% 0%, 68% 18%, 24% 56%, 72% 34%;
+      -webkit-mask-position: 68% 18%, 24% 56%, 72% 34%;
+      mask-position: 68% 18%, 24% 56%, 72% 34%;
     }
     66% {
-      -webkit-mask-position: 0% 0%, 34% 76%, 84% 62%, 16% 28%;
-      mask-position: 0% 0%, 34% 76%, 84% 62%, 16% 28%;
+      -webkit-mask-position: 34% 76%, 84% 62%, 16% 28%;
+      mask-position: 34% 76%, 84% 62%, 16% 28%;
     }
     100% {
-      -webkit-mask-position: 0% 0%, 82% 48%, 18% 30%, 56% 72%;
-      mask-position: 0% 0%, 82% 48%, 18% 30%, 56% 72%;
+      -webkit-mask-position: 82% 48%, 18% 30%, 56% 72%;
+      mask-position: 82% 48%, 18% 30%, 56% 72%;
     }
   }
 }
