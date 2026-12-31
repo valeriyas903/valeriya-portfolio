@@ -1,7 +1,7 @@
 @media (max-width: 767px) {
   .hero {
-    --hero-height: min(620px, calc(100vh - 100px));
-    --hero-height: min(620px, calc(100svh - 100px));
+    --hero-height: min(730px, calc(100vh - 40px));
+    --hero-height: min(730px, calc(100svh - 40px));
   }
 
   .hero,
@@ -49,6 +49,8 @@
     -webkit-mask-position: 12% 36%, 78% 42%, 48% 82%;
     mask-position: 12% 36%, 78% 42%, 48% 82%;
     animation: hero-native-fluid 9s ease-in-out infinite alternate;
+    transition: -webkit-mask-position 140ms ease-out, mask-position 140ms ease-out;
+    touch-action: pan-y;
   }
 
   .hero-shell--fluid-fallback .hero__video {

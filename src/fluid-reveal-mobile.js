@@ -11,6 +11,7 @@ const video = document.querySelector('#hero-fluid-video');
 const word = document.querySelector('.hero__word');
 
 let touchTimer = 0;
+const maskTrail = [];
 
 function positionMedia() {
   const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
@@ -51,12 +52,16 @@ function moveMask(clientX, clientY) {
   if (!rect.width || !rect.height) return;
   const x = Math.max(0, Math.min(100, (clientX - rect.left) / rect.width * 100));
   const y = Math.max(0, Math.min(100, (clientY - rect.top) / rect.height * 100));
-  const position = `${x}% ${y}%, ${100 - x}% ${100 - y}%, ${50 + (x - 50) * 0.5}% ${50 + (y - 50) * 0.5}%`;
+  maskTrail.unshift({ x, y });
+  if (maskTrail.length > 3) maskTrail.length = 3;
+  while (maskTrail.length < 3) maskTrail.push({ x, y });
+  const position = maskTrail.map((point) => `${point.x}% ${point.y}%`).join(', ');
   video.style.animationPlayState = 'paused';
   video.style.setProperty('-webkit-mask-position', position);
   video.style.setProperty('mask-position', position);
   clearTimeout(touchTimer);
   touchTimer = setTimeout(() => {
+    maskTrail.length = 0;
     video.style.removeProperty('-webkit-mask-position');
     video.style.removeProperty('mask-position');
     video.style.animationPlayState = 'running';
@@ -73,7 +78,10 @@ shell.addEventListener('mousemove', (event) => {
   moveMask(event.clientX, event.clientY);
   startVideo();
 }, { passive: true });
-shell.addEventListener('touchstart', startVideo, { passive: true });
+shell.addEventListener('touchstart', (event) => {
+  for (const touch of event.touches) moveMask(touch.clientX, touch.clientY);
+  startVideo();
+}, { passive: true });
 shell.addEventListener('touchmove', (event) => {
   for (const touch of event.touches) moveMask(touch.clientX, touch.clientY);
 }, { passive: true });
