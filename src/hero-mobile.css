@@ -16,7 +16,7 @@
 
   .hero__word {
     top: 46%;
-    z-index: 1;
+    z-index: 3;
   }
 
   .hero-shell--mobile-native .hero__word {
