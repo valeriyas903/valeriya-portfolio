@@ -1,0 +1,23 @@
+@media (max-width: 767px) {
+  .hero,
+  .hero-stage,
+  .hero__media {
+    background: #FFFFFF;
+  }
+
+  .hero__media {
+    visibility: hidden;
+  }
+
+  .hero-shell--mobile-canvas .hero__media {
+    visibility: visible;
+  }
+
+  .hero-shell--fluid-fallback .hero__static {
+    display: block;
+  }
+
+  .hero-shell--fluid-fallback .hero__word {
+    display: none;
+  }
+}

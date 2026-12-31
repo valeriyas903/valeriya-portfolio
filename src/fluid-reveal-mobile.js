@@ -177,6 +177,7 @@ function render(now) {
   context.drawImage(maskCanvas, 0, 0, width, height);
   context.globalCompositeOperation = 'source-over';
   canvas.dataset.frameSource = source;
+  shell.classList.add('hero-shell--mobile-canvas');
 }
 
 function showFallback(error) {
@@ -258,7 +259,6 @@ video.defaultMuted = true;
 video.playsInline = true;
 video.load();
 startVideo();
-shell.classList.add('hero-shell--mobile-canvas');
 canvas.dataset.fluidReady = 'true';
 canvas.dataset.renderer = 'canvas2d';
 canvas.dataset.frames = '0';

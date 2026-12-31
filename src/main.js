@@ -404,7 +404,7 @@ if (reducedMotion.matches) {
   heroShell.classList.add('hero-shell--reduced');
 } else {
   const mobileHero = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
-  import(mobileHero ? './fluid-reveal-mobile.js' : './fluid-reveal.js').catch((error) => {
+  import(mobileHero ? './fluid-reveal-mobile.js?v=20261231-hero3' : './fluid-reveal.js').catch((error) => {
     hero.classList.add('hero--fluid-fallback');
     heroShell.classList.add('hero-shell--fluid-fallback');
     console.error('Fluid reveal failed:', error);
