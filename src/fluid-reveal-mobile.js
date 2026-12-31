@@ -59,7 +59,7 @@ function moveMask(clientX, clientY) {
   maskTrail.unshift({ x, y });
   if (maskTrail.length > 3) maskTrail.length = 3;
   while (maskTrail.length < 3) maskTrail.push({ x, y });
-  const position = maskTrail.map((point) => `${point.x}% ${point.y}%`).join(', ');
+  const position = `0% 0%, ${maskTrail.map((point) => `${point.x}% ${point.y}%`).join(', ')}`;
   video.style.animationPlayState = 'paused';
   video.style.setProperty('-webkit-mask-position', position);
   video.style.setProperty('mask-position', position);
