@@ -895,4 +895,6 @@ button:focus-visible {
 
 .project-hero h1.project-title--long {
   font-size: var(--project-title-size);
+  white-space: normal;
+  text-wrap: balance;
 }
