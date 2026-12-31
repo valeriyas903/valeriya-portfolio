@@ -16,12 +16,7 @@
 
   .hero__word {
     top: 46%;
-    z-index: 1;
-  }
-
-  .hero-shell--mobile-native .hero__word {
     visibility: visible;
-    opacity: 0.35;
   }
 
   .hero-stage::before {
