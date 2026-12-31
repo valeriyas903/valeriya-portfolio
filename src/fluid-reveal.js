@@ -59,7 +59,7 @@ function getWebGLContext (canvas) {
         supportLinearFiltering = gl.getExtension('OES_texture_half_float_linear');
     }
 
-    gl.clearColor(0.0, 0.0, 0.0, 1.0);
+    gl.clearColor(0.0, 0.0, 0.0, 0.0);
 
     const halfFloatTexType = isWebGL2 ? gl.HALF_FLOAT : halfFloat.HALF_FLOAT_OES;
     let formatRGBA;
@@ -266,9 +266,6 @@ const displayShader = compileShader(gl.FRAGMENT_SHADER, `
     float insideFrame = insideUv.x * insideUv.y;
     vec3 videoColor = mix(vec3(0.0), video.rgb, insideFrame);
     float alpha = mask;
-    if (canvasSize.x < 768.0) {
-      alpha *= max(max(video.r, video.g), video.b);
-    }
     gl_FragColor = vec4(videoColor * alpha, alpha);
   }
 `);
@@ -895,9 +892,11 @@ function startVideo () {
 video.preload = 'auto';
 video.load();
 startVideo();
+video.addEventListener('loadeddata', startVideo);
 video.addEventListener('canplay', startVideo);
 shell.addEventListener('mousemove', startVideo);
 shell.addEventListener('pointerdown', startVideo);
+shell.addEventListener('touchstart', startVideo, { passive: true });
 video.addEventListener('error', showFallback);
 canvas.dataset.fluidReady = 'true';
 canvas.dataset.simulationResolution = '256';
