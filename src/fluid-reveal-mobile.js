@@ -10,8 +10,6 @@ const media = document.querySelector('.hero__media');
 const video = document.querySelector('#hero-fluid-video');
 const word = document.querySelector('.hero__word');
 const bottom = document.querySelector('.hero__bottom');
-const maskSvg = document.querySelector('#hero-mask-svg');
-const fluidCircles = ['#fluid-a', '#fluid-b', '#fluid-c'].map((id) => document.querySelector(id));
 
 let touchTimer = 0;
 const maskTrail = [];
@@ -61,15 +59,16 @@ function moveMask(clientX, clientY) {
   maskTrail.unshift({ x, y });
   if (maskTrail.length > 3) maskTrail.length = 3;
   while (maskTrail.length < 3) maskTrail.push({ x, y });
-  maskTrail.forEach((point, index) => {
-    fluidCircles[index].setAttribute('cx', String(point.x / 100));
-    fluidCircles[index].setAttribute('cy', String(point.y / 100));
-  });
-  maskSvg.pauseAnimations();
+  const position = maskTrail.map((point) => `${point.x}% ${point.y}%`).join(', ');
+  video.style.animationPlayState = 'paused';
+  video.style.setProperty('-webkit-mask-position', position);
+  video.style.setProperty('mask-position', position);
   clearTimeout(touchTimer);
   touchTimer = setTimeout(() => {
     maskTrail.length = 0;
-    maskSvg.unpauseAnimations();
+    video.style.removeProperty('-webkit-mask-position');
+    video.style.removeProperty('mask-position');
+    video.style.animationPlayState = 'running';
   }, 900);
 }
 

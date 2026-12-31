@@ -20,7 +20,7 @@
   }
 
   .hero-stage::before {
-    display: none;
+    display: block;
     position: absolute;
     inset: 12% 4%;
     z-index: 1;
@@ -99,14 +99,5 @@
   .hero__bottom {
     top: auto;
     bottom: 60px;
-  }
-}
-
-
-@media (max-width: 767px) {
-  .hero-shell .hero__video {
-    animation: none;
-    -webkit-mask: url(#hero-mobile-mask);
-    mask: url(#hero-mobile-mask);
   }
 }
