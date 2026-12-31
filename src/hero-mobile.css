@@ -21,6 +21,7 @@
 
   .hero-shell--mobile-native .hero__word {
     visibility: visible;
+    opacity: 0.35;
   }
 
   .hero-stage::before {
