@@ -1,5 +1,8 @@
 'use strict';
 
+const isMobileHero = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+
+if (isMobileHero) {
 const canvas = document.querySelector('#hero-fluid-canvas');
 const hero = document.querySelector('.hero');
 const shell = document.querySelector('.hero-shell');
@@ -91,3 +94,5 @@ startVideo();
 shell.classList.add('hero-shell--mobile-native');
 canvas.dataset.fluidReady = 'true';
 canvas.dataset.renderer = 'native-css-mask';
+
+}
