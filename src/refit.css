@@ -39,6 +39,7 @@
   --line: #333333;
   --panel: rgba(255, 255, 255, 0.08);
   --page-padding: 50px;
+  --project-title-size: clamp(40px, 12vw, 200px);
   font-family: "Lato", sans-serif;
   background: var(--black);
   color: var(--white);
@@ -217,7 +218,7 @@ button:focus-visible {
   color: var(--white);
   text-align: center;
   font-family: "Rubik Mono One", monospace;
-  font-size: clamp(96px, 21.7vw, 330px);
+  font-size: var(--project-title-size);
   font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.055em;
@@ -616,7 +617,7 @@ button:focus-visible {
 
   .project-hero h1 {
     margin-top: 30px;
-    font-size: 21.5vw;
+    font-size: var(--project-title-size);
   }
 
   .project-hero__bottom {
@@ -697,7 +698,7 @@ button:focus-visible {
   }
 
   .project-hero h1 {
-    font-size: 18vw;
+    font-size: var(--project-title-size);
   }
 
   .project-hero__bottom {
@@ -893,5 +894,5 @@ button:focus-visible {
 
 
 .project-hero h1.project-title--long {
-  font-size: clamp(56px, 14.5vw, 240px);
+  font-size: var(--project-title-size);
 }
