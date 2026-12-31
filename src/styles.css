@@ -9547,6 +9547,12 @@
     column-gap: 24px;
   }
 
+  .service.is-open,
+  .service:first-child:not(.is-open),
+  .service:last-child:not(.is-open) {
+    height: auto;
+  }
+
   .service::after {
     display: none;
   }
@@ -9559,6 +9565,8 @@
   }
 
   .service__toggle {
+    flex: 1 1 100%;
+    width: 100%;
     gap: 24px;
     font-size: 18px;
     line-height: 22px;
