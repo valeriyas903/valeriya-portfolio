@@ -16,6 +16,8 @@
 
   .hero__word {
     top: 46%;
+    z-index: 0;
+    opacity: 0.12;
     visibility: visible;
   }
 
