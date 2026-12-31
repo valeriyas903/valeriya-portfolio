@@ -16,8 +16,6 @@
 
   .hero__word {
     top: 46%;
-    z-index: 1;
-    opacity: 1;
     visibility: visible;
   }
 
@@ -102,18 +100,5 @@
   .hero__bottom {
     top: auto;
     bottom: 60px;
-  }
-}
-
-
-@media (max-width: 767px) {
-  .hero-shell .hero__video {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .hero-shell--video .hero__video {
-    -webkit-mask-image: radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.94) 34%, transparent 72%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.9) 32%, transparent 74%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.88) 30%, transparent 70%);
-    mask-image: radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.94) 34%, transparent 72%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.9) 32%, transparent 74%), radial-gradient(ellipse, #000000 0%, rgba(0, 0, 0, 0.88) 30%, transparent 70%);
   }
 }
