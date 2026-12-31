@@ -43,13 +43,24 @@ function positionMedia() {
 function startVideo() {
   if (!video.paused) return;
   video.play().then(() => {
-    shell.classList.add('hero-shell--video');
     canvas.dataset.autoplay = 'playing';
   }).catch((error) => {
     canvas.dataset.autoplay = 'deferred';
     canvas.dataset.playMessage = error instanceof Error ? error.message : String(error);
   });
 }
+
+video.addEventListener('playing', () => {
+  shell.classList.add('hero-shell--video');
+  canvas.dataset.autoplay = 'playing';
+});
+video.addEventListener('pause', () => {
+  shell.classList.remove('hero-shell--video');
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) startVideo();
+});
+window.addEventListener('pageshow', startVideo);
 
 function moveMask(clientX, clientY) {
   const rect = video.getBoundingClientRect();
