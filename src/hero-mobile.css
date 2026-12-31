@@ -1,7 +1,7 @@
 @media (max-width: 767px) {
   .hero {
-    --hero-height: min(730px, calc(100vh - 40px));
-    --hero-height: min(730px, calc(100svh - 40px));
+    --hero-height: calc(100vh - 70px);
+    --hero-height: calc(100svh - 70px);
   }
 
   .hero,
