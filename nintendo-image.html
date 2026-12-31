@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полный макет проекта Nintendo Switch">
+  <title>Nintendo Switch: полный макет</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 320px; background: #000000; }
+    body { min-height: 100vh; }
+    main { width: 100%; }
+    img { display: block; width: 100%; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <main><img id="full-image" src="./assets/nintendo/campaign-1.webp" alt="Рекламный плакат Nintendo Switch целиком"></main>
+  <script>
+    const images = {
+      'cover': { src: './assets/nintendo/campaign-1.webp', alt: 'Рекламный плакат Nintendo Switch целиком', title: 'Плакат' },
+      'campaign-1': { src: './assets/nintendo/campaign-1.webp', alt: 'Рекламный плакат Nintendo Switch целиком', title: 'Плакат' },
+      'campaign-2': { src: './assets/nintendo/campaign-2.webp', alt: 'Мудборд Nintendo Switch целиком', title: 'Мудборд' },
+      'campaign-3': { src: './assets/nintendo/campaign-3.webp', alt: 'Раскадровка Nintendo Switch целиком', title: 'Раскадровка' }
+    };
+    const key = new URLSearchParams(window.location.search).get('image') || 'cover';
+    const item = images[key] || images['cover'];
+    const image = document.getElementById('full-image');
+    image.src = item.src;
+    image.alt = item.alt;
+    document.title = `${item.title}: Nintendo Switch`;
+  </script>
+</body>
+</html>
