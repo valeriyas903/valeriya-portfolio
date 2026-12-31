@@ -22,6 +22,6 @@
 @media (max-width: 768px) {
   .hero__bottom {
     top: auto;
-    bottom: 60px;
+    bottom: 12px;
   }
 }
