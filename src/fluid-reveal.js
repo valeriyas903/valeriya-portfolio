@@ -13,7 +13,6 @@ const shell = document.querySelector('.hero-shell');
 const media = document.querySelector('.hero__media');
 const video = document.querySelector('#hero-fluid-video');
 const word = document.querySelector('.hero__word');
-const bottom = document.querySelector('.hero__bottom');
 
 const config = {
   SIM_RESOLUTION: 256,
@@ -638,10 +637,6 @@ function positionMedia () {
   shell.style.setProperty('--white-height', `${whiteHeight}px`);
   const intro = document.querySelector('.intro');
   if (intro) intro.style.minHeight = `${whiteHeight}px`;
-
-  if (window.innerWidth <= 768 && bottom && bottom.parentElement !== video.parentElement) {
-    video.parentElement.appendChild(bottom);
-  }
 
   const wordRect = word.getBoundingClientRect();
   const mediaRect = media.getBoundingClientRect();

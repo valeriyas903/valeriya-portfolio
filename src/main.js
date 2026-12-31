@@ -397,13 +397,22 @@ const brandIconObserver = new MutationObserver(updateBrandIcon);
 updateBrandIcon();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileHero = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
 
-if (reducedMotion.matches) {
+if (mobileHero) {
+  const heroStage = document.querySelector('.hero-stage');
+  const heroBottom = document.querySelector('.hero__bottom');
+  if (heroStage && heroBottom && heroBottom.parentElement !== heroStage) {
+    heroStage.appendChild(heroBottom);
+  }
+}
+
+if (reducedMotion.matches && !mobileHero) {
   document.querySelector('#hero-fluid-video')?.pause();
   hero.classList.add('hero--reduced-motion');
   heroShell.classList.add('hero-shell--reduced');
 } else {
-  import('./fluid-reveal.js?v=20261231-hero37').catch((error) => {
+  import('./fluid-reveal.js?v=20261231-hero40').catch((error) => {
     hero.classList.add('hero--fluid-fallback');
     heroShell.classList.add('hero-shell--fluid-fallback');
     console.error('Fluid reveal failed:', error);
