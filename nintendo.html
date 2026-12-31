@@ -55,11 +55,12 @@
       <p class="case-section__lead">В&nbsp;ролике герой проходит путь от&nbsp;погружения и&nbsp;падения к&nbsp;игре и&nbsp;возвращению в&nbsp;реальность.</p>
       <div class="case-gallery">
         <figure class="media">
-          <video class="media__video" muted autoplay loop playsinline preload="metadata" poster="./assets/nintendo/nintendo-film-poster.webp" data-video="./assets/nintendo/nintendo-film.mp4" aria-label="Рекламный ролик Nintendo Switch">
+          <video class="media__video" id="nintendo-film-video" muted autoplay loop playsinline preload="metadata" poster="./assets/nintendo/nintendo-film-poster.webp" data-video="./assets/nintendo/nintendo-film.mp4" aria-label="Рекламный ролик Nintendo Switch">
             <source src="./assets/nintendo/nintendo-film.webm" type="video/webm">
             <source src="./assets/nintendo/nintendo-film.mp4" type="video/mp4">
           </video>
-          <figcaption>Финальный ролик</figcaption>
+          <audio id="nintendo-film-audio" src="./assets/nintendo/nintendo-film-audio.mp4" preload="auto" loop aria-hidden="true"></audio>
+          <figcaption class="media__caption"><span>Финальный ролик</span><button class="media__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Включить звук">[включить звук]</button></figcaption>
         </figure>
       </div>
     </section>
@@ -86,5 +87,6 @@
     </nav>
   </footer>
   <script type="module" src="./src/refit.js"></script>
+  <script type="module" src="./src/nintendo-sound.js"></script>
 </body>
 </html>
