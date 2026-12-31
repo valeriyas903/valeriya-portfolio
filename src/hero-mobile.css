@@ -88,3 +88,10 @@
     100% { transform: translate(-2%, 8%) scale(0.96) rotate(-2deg); opacity: 0.52; }
   }
 }
+
+
+@media (max-width: 768px) {
+  .hero__bottom {
+    top: calc(var(--white-height, 700px) - var(--hero-controls-height, 40px) - 90px);
+  }
+}
