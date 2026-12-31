@@ -1,4 +1,9 @@
 @media (max-width: 767px) {
+  .hero {
+    --hero-height: min(620px, calc(100vh - 100px));
+    --hero-height: min(620px, calc(100svh - 100px));
+  }
+
   .hero,
   .hero-stage,
   .hero__media {
