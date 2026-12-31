@@ -97,7 +97,16 @@
 
 @media (max-width: 768px) {
   .hero__bottom {
-    top: calc(var(--white-height, 700px) - 80px);
-    bottom: auto;
+    top: auto;
+    bottom: 20px;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .hero-shell .hero__video {
+    animation: none;
+    -webkit-mask: url(#hero-mobile-mask);
+    mask: url(#hero-mobile-mask);
   }
 }

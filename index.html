@@ -8,7 +8,7 @@
   <link rel="icon" href="./assets/icons/brand-star-circle.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/lato-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./src/styles.css">
-  <link rel="stylesheet" href="./src/hero-mobile.css?v=20261231-hero13">
+  <link rel="stylesheet" href="./src/hero-mobile.css?v=20261231-hero14">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -65,6 +65,25 @@
       <canvas class="hero__fluid-canvas" id="hero-fluid-canvas"></canvas>
     </div>
     <div class="hero-stage">
+    <svg id="hero-mask-svg" width="0" height="0" aria-hidden="true">
+      <defs>
+        <mask id="hero-mobile-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" mask-type="luminance">
+          <rect width="1" height="1" fill="#000000"></rect>
+          <circle id="fluid-a" cx="0.2" cy="0.35" r="0.48" fill="#FFFFFF">
+            <animate attributeName="cx" values="0.15;0.82;0.32;0.15" dur="8s" repeatCount="indefinite"></animate>
+            <animate attributeName="cy" values="0.28;0.45;0.72;0.28" dur="11s" repeatCount="indefinite"></animate>
+          </circle>
+          <circle id="fluid-b" cx="0.78" cy="0.45" r="0.42" fill="#FFFFFF">
+            <animate attributeName="cx" values="0.82;0.25;0.68;0.82" dur="10s" repeatCount="indefinite"></animate>
+            <animate attributeName="cy" values="0.42;0.68;0.24;0.42" dur="12s" repeatCount="indefinite"></animate>
+          </circle>
+          <circle id="fluid-c" cx="0.5" cy="0.8" r="0.36" fill="#FFFFFF">
+            <animate attributeName="cx" values="0.48;0.72;0.18;0.48" dur="9s" repeatCount="indefinite"></animate>
+            <animate attributeName="cy" values="0.82;0.32;0.58;0.82" dur="13s" repeatCount="indefinite"></animate>
+          </circle>
+        </mask>
+      </defs>
+    </svg>
     <video class="hero__video" id="hero-fluid-video" muted autoplay loop playsinline preload="auto" poster="./assets/video/privet-poster.webp" aria-hidden="true">
       <source src="./assets/video/privet.mp4" type="video/mp4">
       <source src="./assets/video/privet.webm" type="video/webm">
@@ -527,7 +546,7 @@
 
   <dialog class="calculator-dialog" id="calculator-dialog" aria-labelledby="calculator-title"></dialog>
 
-  <script type="module" src="./src/main.js?v=20261231-hero13"></script>
-  <script defer src="./src/fluid-reveal-mobile.js?v=20261231-hero13"></script>
+  <script type="module" src="./src/main.js?v=20261231-hero14"></script>
+  <script defer src="./src/fluid-reveal-mobile.js?v=20261231-hero14"></script>
 </body>
 </html>

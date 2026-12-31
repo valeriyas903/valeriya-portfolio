@@ -10616,3 +10616,40 @@
     }
   }
 }
+
+
+@media (max-width: 1199px) {
+  .intro__cursor {
+    position: absolute;
+    top: auto;
+    bottom: 60px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .services__cursor {
+    margin-top: 30px;
+  }
+
+  .process__cta-area {
+    width: 100%;
+    margin: 30px 0 0;
+    padding-left: 0;
+    justify-content: center;
+  }
+
+  .process__cta {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+  .services__cursor {
+    position: relative;
+    left: calc(-4vw - 75px);
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
