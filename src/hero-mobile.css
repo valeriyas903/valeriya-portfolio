@@ -10,14 +10,12 @@
   }
 
   .hero__word {
-    top: 50%;
-  }
-
-  .hero-shell--mobile-native .hero__word {
-    visibility: hidden;
+    top: 46%;
+    visibility: visible;
   }
 
   .hero-stage::before {
+    display: none;
     position: absolute;
     inset: 12% 4%;
     z-index: 1;
